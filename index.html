@@ -3,125 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Daily Swap | 차익거래</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230064ff'/%3E%3Cpath d='M16 6 9 17.5 16 22l7-4.5L16 6Z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0e11">
+<title>Daily Swap | 김프 · 차익거래</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e11'/%3E%3Cpath d='M9 22 16 8l7 14' stroke='%23f6465d' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#191f28;background:#fff;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#0b0e11;color:#eaecef;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e5e8eb}
-.hd{display:flex;align-items:center;gap:9px;padding:0 12px;height:54px}
-.logo{font-size:16px;font-weight:800;color:#0064ff;letter-spacing:-.5px;white-space:nowrap;flex:0 0 auto}
-nav{display:flex;gap:10px;font-size:12px;color:#8b95a1;overflow:hidden;white-space:nowrap;flex:1}
-nav a.on{color:#191f28;font-weight:700}
-#auth{display:flex;gap:8px;align-items:center;flex:0 0 auto;font-size:12px;font-weight:700}
-#auth a{color:#4e5968}
-#auth a.pri{color:#fff;background:#0064ff;padding:8px 11px;border-radius:6px}
-#auth a.me{color:#0064ff}
-.bar{border-bottom:1px solid #f2f4f6;position:sticky;top:54px;z-index:29;background:#fff}
-.in{display:flex;gap:20px;padding:0 16px;height:46px;align-items:center;font-size:13.5px;color:#8b95a1;overflow:auto;white-space:nowrap}
-.in a.on{color:#0064ff;font-weight:700;border-bottom:2px solid #0064ff;height:46px;display:flex;align-items:center}
-main{padding:18px 16px 120px;max-width:620px;margin:0 auto}
-h1{font-size:21px;margin:0 0 14px;letter-spacing:-.7px}
-.up{color:#f04452}.dn{color:#1261c4}
-.tbl{border:1px solid #f2f4f6;border-radius:10px;overflow:hidden}
-.th,.tr{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr .8fr;gap:4px;align-items:center;padding:10px 8px;font-size:10.5px}
-.th{background:#f7f9fb;color:#8b95a1;font-weight:700}
+header{position:sticky;top:0;z-index:30;background:#0f1318;border-bottom:1px solid #1c2229}
+.hd{display:flex;align-items:center;gap:8px;padding:0 12px;height:52px}
+.logo{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;flex:0 0 auto}
+.logo i{width:8px;height:8px;background:#f6465d;border-radius:2px;transform:rotate(45deg);display:block}
+#idx{display:flex;flex-direction:column;line-height:1.15;padding:0 8px;border-left:1px solid #1c2229;flex:0 0 auto}
+#idx span{font-size:8.5px;color:#848e9c;letter-spacing:.2px}
+#idx b{font-size:14px;font-variant-numeric:tabular-nums}
+#auth{display:flex;gap:6px;align-items:center;margin-left:auto;font-size:11.5px;font-weight:700;flex:0 0 auto}
+#auth a{color:#b7bdc6}
+#auth a.pri{color:#fff;background:#f6465d;padding:7px 10px;border-radius:5px}
+#auth a.me{color:#f6465d}
+.bar{display:flex;gap:16px;padding:0 14px;height:42px;align-items:center;font-size:13px;color:#848e9c;overflow:auto;white-space:nowrap;border-bottom:1px solid #1c2229;background:#0b0e11;position:sticky;top:52px;z-index:29}
+.bar a.on{color:#eaecef;font-weight:700;border-bottom:2px solid #f6465d;height:42px;display:flex;align-items:center}
+main{padding:14px 12px 110px;max-width:640px;margin:0 auto}
+.h1{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.h1 h1{font-size:17px;margin:0;letter-spacing:-.4px}
+.h1 span{font-size:10.5px;color:#848e9c}
+.up{color:#f6465d}.dn{color:#3b82f6}
+.tbl{border:1px solid #1c2229;border-radius:8px;overflow:hidden;background:#0f1318}
+.th,.tr{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr .72fr;gap:3px;align-items:center;padding:9px 7px;font-size:10px}
+.th{background:#141a20;color:#848e9c;font-weight:600}
 .th span,.p,.pr{text-align:right}
-.tr{border-top:1px solid #f7f9fb}
-.tr:active{background:#fafbfc}
+.tr{border-top:1px solid #161c22}
+.tr:active{background:#141a20}
 .cw{display:flex;align-items:center;gap:6px;min-width:0}
-.sym{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;flex:0 0 auto;line-height:1}
-.cn b{font-size:11.5px;white-space:nowrap}
-.p{font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;color:#4e5968}
-.pr{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
-.note{font-size:11px;color:#8b95a1;margin-top:12px;line-height:1.7}
+.sym{position:relative;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;flex:0 0 auto;overflow:hidden;line-height:1}
+.sym img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
+.cn{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.cn b{font-size:11px;white-space:nowrap}
+.cn span{font-size:9px;color:#848e9c}
+.p{font-size:10px;font-variant-numeric:tabular-nums;color:#c8ced6}
+.pr{font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.note{font-size:10.5px;color:#5f6975;margin-top:10px;line-height:1.7}
 .bk{display:none;padding-bottom:110px}
 .bk.on{display:block}
 #v-list.off{display:none}
-.ch{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.ch .sym{width:34px;height:34px;font-size:16px}
-.ch h2{font-size:17px;margin:0;letter-spacing:-.4px}
-.ch span{font-size:11px;color:#8b95a1;display:block}
-.big{font-size:26px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
-.chg{font-size:12.5px;font-weight:700;margin-bottom:10px}
-svg.spark{width:100%;height:110px;display:block;margin-bottom:8px;background:#fafbfc;border-radius:8px}
-.bt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0}
-.bt div{border:1px solid #f2f4f6;border-radius:8px;padding:9px}
-.bt span{font-size:10px;color:#8b95a1;display:block;margin-bottom:3px}
-.bt b{font-size:11.5px;font-variant-numeric:tabular-nums}
-.ob{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.ob h3{font-size:11px;margin:0 0 6px;color:#8b95a1;font-weight:700}
-.ob .r{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;font-variant-numeric:tabular-nums}
-.ob .r b{font-weight:700}
-.frm{border:1px solid #e5e8eb;border-radius:12px;padding:14px}
-.tg{display:flex;gap:6px;margin-bottom:12px}
-.tg button{flex:1;padding:9px;border:1px solid #e5e8eb;background:#fff;border-radius:6px;font-size:12.5px;font-weight:700;font-family:inherit;color:#8b95a1}
-.tg button.on{background:#f2f4f6;color:#191f28;border-color:#dbe3ec}
-.fld{display:flex;justify-content:space-between;align-items:center;border:1px solid #e5e8eb;border-radius:8px;padding:11px;margin-bottom:8px}
-.fld span{font-size:11px;color:#8b95a1;flex:0 0 auto}
-.fld input{flex:1;border:0;outline:0;text-align:right;font-size:15px;font-weight:700;font-family:inherit;background:#fff;color:#191f28;min-width:0}
-.fld em{font-style:normal;font-size:11px;color:#8b95a1;margin-left:6px}
-.cta{display:block;width:100%;text-align:center;padding:15px;border:0;border-radius:8px;background:#0064ff;color:#fff;font-size:15px;font-weight:800;font-family:inherit}
-.cta.s{background:#f04452}
-.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50;align-items:center;justify-content:center;padding:20px}
+.ch{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.ch .sym{width:34px;height:34px;font-size:15px}
+.ch h2{font-size:16px;margin:0;letter-spacing:-.3px}
+.ch span{font-size:10.5px;color:#848e9c;display:block}
+.big{font-size:25px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.chg{font-size:12px;font-weight:700;margin-bottom:8px}
+svg.spark{width:100%;height:104px;display:block;margin-bottom:8px;background:#0f1318;border:1px solid #1c2229;border-radius:8px}
+.bt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:10px 0}
+.bt div{background:#0f1318;border:1px solid #1c2229;border-radius:7px;padding:8px}
+.bt span{font-size:9.5px;color:#848e9c;display:block;margin-bottom:3px}
+.bt b{font-size:11px;font-variant-numeric:tabular-nums}
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.ob h3{font-size:10px;margin:0 0 5px;color:#848e9c;font-weight:600}
+.ob .r{display:flex;justify-content:space-between;font-size:10.5px;padding:2.5px 0;font-variant-numeric:tabular-nums;color:#c8ced6}
+.ob .r span{color:#5f6975}
+.frm{background:#0f1318;border:1px solid #1c2229;border-radius:10px;padding:12px}
+.tg{display:flex;gap:5px;margin-bottom:10px}
+.tg button{flex:1;padding:9px;border:1px solid #1c2229;background:#0b0e11;border-radius:5px;font-size:12px;font-weight:700;font-family:inherit;color:#848e9c}
+.tg button.on{background:#1c2229;color:#eaecef;border-color:#2b333d}
+.fld{display:flex;justify-content:space-between;align-items:center;border:1px solid #1c2229;background:#0b0e11;border-radius:6px;padding:10px;margin-bottom:7px}
+.fld span{font-size:10.5px;color:#848e9c;flex:0 0 auto}
+.fld input{flex:1;border:0;outline:0;text-align:right;font-size:14px;font-weight:700;font-family:inherit;background:transparent;color:#eaecef;min-width:0}
+.fld em{font-style:normal;font-size:10.5px;color:#848e9c;margin-left:5px}
+.cta{display:block;width:100%;text-align:center;padding:14px;border:0;border-radius:6px;background:#f6465d;color:#fff;font-size:14px;font-weight:800;font-family:inherit}
+.cta.s{background:#3b82f6}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;align-items:center;justify-content:center;padding:18px}
 .shade.on{display:flex}
-.mod{background:#fff;border-radius:14px;padding:22px 18px;width:100%;max-width:340px;max-height:88vh;overflow:auto}
-.mod h3{font-size:17px;margin:0 0 14px;letter-spacing:-.5px;text-align:center}
-.mod label{display:block;font-size:11px;color:#8b95a1;margin:0 0 5px}
-.mod input{width:100%;border:1px solid #e5e8eb;border-radius:8px;padding:12px;font-size:14px;font-family:inherit;margin-bottom:11px;outline:0}
-.mod .cta{margin-top:6px;padding:14px;font-size:14px}
-.mod .x{display:block;text-align:center;margin-top:13px;font-size:12px;color:#8b95a1}
-.er{font-size:11.5px;color:#f04452;margin:-6px 0 10px;min-height:14px}
-.inf{font-size:13px;padding:9px 0;border-bottom:1px solid #f7f9fb;display:flex;justify-content:space-between}
-.inf span{color:#8b95a1}
+.mod{background:#141a20;border:1px solid #232b34;border-radius:12px;padding:20px 16px;width:100%;max-width:330px;max-height:88vh;overflow:auto}
+.mod h3{font-size:16px;margin:0 0 13px;text-align:center}
+.mod label{display:block;font-size:10.5px;color:#848e9c;margin:0 0 5px}
+.mod input{width:100%;border:1px solid #232b34;background:#0b0e11;color:#eaecef;border-radius:6px;padding:11px;font-size:14px;font-family:inherit;margin-bottom:10px;outline:0}
+.mod .cta{margin-top:4px;padding:13px;font-size:13.5px}
+.mod .x{display:block;text-align:center;margin-top:12px;font-size:11.5px;color:#848e9c}
+.er{font-size:11px;color:#f6465d;margin:-5px 0 9px;min-height:13px}
+.inf{font-size:12.5px;padding:8px 0;border-bottom:1px solid #1c2229;display:flex;justify-content:space-between}
+.inf span{color:#848e9c}
 .inf b{font-weight:700}
-.bal{border:1px solid #f2f4f6;border-radius:12px;padding:14px;margin-bottom:16px}
-.bal .r{display:flex;justify-content:space-between;font-size:13px;padding:6px 0}
-.bal .r span{color:#8b95a1}
+.bal{background:#0f1318;border:1px solid #1c2229;border-radius:10px;padding:12px;margin-bottom:12px}
+.bal .r{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0}
+.bal .r span{color:#848e9c}
 .bal .r b{font-weight:800;font-variant-numeric:tabular-nums}
-.card{border:1px solid #e5e8eb;border-radius:12px;padding:14px;margin-bottom:14px}
-.card .hh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.card .hh b{font-size:14px}
-.card .hh span{font-size:11px;color:#8b95a1}
-.lbl{font-size:11px;color:#8b95a1;margin:10px 0 5px}
-.addr{font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.55;word-break:break-all;background:#f7f9fb;border:1px solid #eef1f4;border-radius:8px;padding:10px;color:#191f28}
-.mini{display:flex;gap:6px;margin-top:8px}
-.mini button{flex:1;padding:10px;border:1px solid #dbe3ec;background:#fff;border-radius:8px;font-size:12px;font-weight:700;font-family:inherit;color:#0064ff}
-.qr{text-align:center;margin-top:10px}
-.qr img{width:130px;height:130px;border:1px solid #eef1f4;border-radius:10px}
-.fine{font-size:11px;color:#8b95a1;line-height:1.7;margin-top:8px}
-.st{font-size:11px;font-weight:700;color:#8b95a1}
-.st.ok{color:#12b886}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#191f28;color:#fff;font-size:12.5px;padding:11px 16px;border-radius:20px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
+.card{background:#0f1318;border:1px solid #1c2229;border-radius:10px;padding:12px;margin-bottom:12px}
+.card .hh{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.card .hh b{font-size:13px}
+.card .hh span{font-size:10.5px;color:#848e9c}
+.lbl{font-size:10.5px;color:#848e9c;margin:9px 0 5px}
+.addr{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.55;word-break:break-all;background:#0b0e11;border:1px solid #232b34;border-radius:6px;padding:9px;color:#eaecef}
+.mini{display:flex;gap:5px;margin-top:7px}
+.mini button{flex:1;padding:9px;border:1px solid #2b333d;background:#141a20;border-radius:6px;font-size:11.5px;font-weight:700;font-family:inherit;color:#eaecef}
+.qr{text-align:center;margin-top:9px}
+.qr img{width:124px;height:124px;border-radius:8px;background:#fff;padding:4px}
+.fine{font-size:10.5px;color:#5f6975;line-height:1.7;margin-top:8px}
+.st{font-size:10.5px;font-weight:700;color:#848e9c}
+.st.ok{color:#2ebd85}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:#232b34;color:#fff;font-size:12px;padding:10px 15px;border-radius:20px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
 </style>
 </head>
 <body>
 <header><div class="hd">
-<a class="logo" href="#" id="home">Daily Swap</a>
-<nav><a href="#" class="on" id="navar">차익거래</a><a href="#">거래소</a><a href="#">입출금</a></nav>
+<a class="logo" href="#" id="home"><i></i>Daily Swap</a>
+<div id="idx"><span>김프 지수</span><b id="gidx">-</b></div>
 <div id="auth"></div>
 </div></header>
-<div class="bar"><div class="in"><a class="on" href="#" id="tab1">차익거래</a><a href="#" id="tab2">내 자산</a><a href="#">김프</a><a href="#">내역</a></div></div>
+<div class="bar"><a class="on" href="#" id="tab1">김프</a><a href="#" id="tab2">내 자산</a><a href="#">입출금</a><a href="#">내역</a></div>
 
 <main id="v-list">
-<h1>차익거래</h1>
+<div class="h1"><h1>실시간 김프</h1><span>업비트·빗썸 ↔ 바이낸스</span></div>
 <div class="tbl">
-<div class="th"><span style="text-align:left">자산</span><span>빗썸</span><span>업비트</span><span>바이낸스</span><span>차익률</span></div>
+<div class="th"><span style="text-align:left">자산</span><span>업비트</span><span>빗썸</span><span>바이낸스</span><span>김프</span></div>
 <div id="rows"></div>
 </div>
-<div class="note">차익률은 바이낸스 원화 환산가 대비 표시 시세입니다. 실제 체결가·수수료·전송 시간에 따라 손익이 달라집니다.</div>
+<div class="note">김프는 바이낸스 USDT 환산가 대비 국내 시세 차이입니다. 실제 체결가·수수료·전송 시간에 따라 손익이 달라집니다.</div>
 </main>
 
 <main id="v-detail" class="bk">
-<div class="ch"><div class="sym" id="dci">Ξ</div><div><h2 id="dn">이더리움</h2><span id="ds">ETH/KRW</span></div></div>
+<div class="ch"><div class="sym" id="dci"></div><div><h2 id="dn">이더리움</h2><span id="ds">ETH/KRW</span></div></div>
 <div class="big" id="dp">-</div>
 <div class="chg up" id="dc">-</div>
-<svg class="spark" id="spark" viewBox="0 0 320 110" preserveAspectRatio="none"><path id="sp" fill="none" stroke="#f04452" stroke-width="2" stroke-linejoin="round"/></svg>
+<svg class="spark" id="spark" viewBox="0 0 320 104" preserveAspectRatio="none"><path id="sp" fill="none" stroke="#f6465d" stroke-width="1.8" stroke-linejoin="round"/></svg>
 <div class="bt">
-<div><span>빗썸</span><b id="db1">-</b></div>
 <div><span>업비트</span><b id="db2">-</b></div>
+<div><span>빗썸</span><b id="db1">-</b></div>
 <div><span>바이낸스</span><b id="db3">-</b></div>
 </div>
 <div class="ob"><div><h3>매도</h3><div id="ask"></div></div><div><h3>매수</h3><div id="bid"></div></div></div>
@@ -135,7 +142,7 @@ svg.spark{width:100%;height:110px;display:block;margin-bottom:8px;background:#fa
 </main>
 
 <main id="v-wallet" class="bk">
-<h1>내 자산</h1>
+<div class="h1"><h1>내 자산</h1><span>입금 · 출금</span></div>
 <div class="bal">
 <div class="r"><span>보유 KRW</span><b id="wk">0</b></div>
 <div class="r"><span>보유 ETH</span><b id="we2">0.0000</b></div>
@@ -145,19 +152,16 @@ svg.spark{width:100%;height:110px;display:block;margin-bottom:8px;background:#fa
 <div class="fine">입금 주소로 실제 전송이 확인되면 신청 수량과 대조해 보유 수량에 반영됩니다. 반영까지 최대 1분 걸립니다.</div>
 </main>
 
-<div class="shade" id="m-login">
-<div class="mod">
+<div class="shade" id="m-login"><div class="mod">
 <h3>로그인</h3>
 <label>아이디</label><input id="li" autocapitalize="off">
 <label>비밀번호</label><input id="lp" type="password">
 <div class="er" id="le"></div>
 <button class="cta" id="lok">로그인</button>
-<a class="x" href="#" data-go="signup">아직 계정이 없나요? 회원가입</a>
-</div>
-</div>
+<a class="x" href="#" data-go="signup">계정이 없나요? 회원가입</a>
+</div></div>
 
-<div class="shade" id="m-signup">
-<div class="mod">
+<div class="shade" id="m-signup"><div class="mod">
 <h3>회원가입</h3>
 <label>아이디</label><input id="si" autocapitalize="off">
 <label>비밀번호</label><input id="sp2" type="password">
@@ -166,19 +170,16 @@ svg.spark{width:100%;height:110px;display:block;margin-bottom:8px;background:#fa
 <div class="er" id="se"></div>
 <button class="cta" id="sok">가입하기</button>
 <a class="x" href="#" data-go="login">이미 계정이 있나요? 로그인</a>
-</div>
-</div>
+</div></div>
 
-<div class="shade" id="m-info">
-<div class="mod">
+<div class="shade" id="m-info"><div class="mod">
 <h3>내 정보</h3>
 <div class="inf"><span>이름</span><b id="in1">-</b></div>
 <div class="inf"><span>아이디</span><b id="in2">-</b></div>
 <div class="inf"><span>전화번호</span><b id="in3">-</b></div>
 <div class="inf"><span>가입일</span><b id="in4">-</b></div>
 <button class="cta" id="iok">확인</button>
-</div>
-</div>
+</div></div>
 <div class="toast" id="tst"></div>
 
 <script>
@@ -186,20 +187,23 @@ var PROXY="https://steep-waterfall-91a.hsangjin621.workers.dev/px";
 var ADDR={eth:"0xdf1b5F998a4a6E22678A616Fb5E21CF59d373a99",trx:"TLgPfgyaxQHQ5e5WPVZSFnFxtohjoFGqka"};
 var NET={eth:"ERC-20",trx:"TRC-20"};
 var SYM={ETH:["#627eea","Ξ"],BTC:["#f7931a","₿"],XRP:["#23292f","X"],SOL:["#14b87b","S"],USDT:["#26a17b","₮"],TRX:["#ff060a","T"]};
-var BASE={ETH:[1998000,1999000,0],BTC:[61719000,61728000,0],XRP:[1017,1017,0],SOL:[78100,78100,0],USDT:[1355,1353,0],TRX:[376,376,0]};
+var CG={ETH:"279/ethereum",BTC:"1/bitcoin",XRP:"44/xrp-symbol-white-128",SOL:"4128/solana",USDT:"325/Tether",TRX:"1094/tron-logo"};
+var BASE={ETH:[1984000,1983000],BTC:[61379000,61397000],XRP:[1013,1013],SOL:[77600,77650],USDT:[1354,1355],TRX:[377,377]};
 var LIST=[["ETH","이더리움"],["BTC","비트코인"],["XRP","리플"],["SOL","솔라나"],["USDT","테더"],["TRX","트론"]];
 var MARGIN=1.063;
 var PX=["https://api.allorigins.win/raw?url=","https://corsproxy.io/?","https://thingproxy.freeboard.io/fetch/"];
-var P={},cur=null,side="b",me=null,busy=false,usdt=1353,wbusy=false;
+var P={},cur=null,side="b",me=null,busy=false,usdt=1354,wbusy=false;
 function $(s){return document.querySelector(s)}
 function won(v){return Math.round(v||0).toLocaleString("ko-KR")}
 function nv(v){var n=Number(v);return isFinite(n)&&n>0?n:0}
 function toast(t){var e=$("#tst");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on")},1800)}
+function icon(s){var y=SYM[s];
+return '<div class="sym" style="background:'+y[0]+'"><span>'+y[1]+'</span><img loading="lazy" src="https://static.upbit.com/logos/'+s+'.png" onerror="if(!this.d){this.d=1;this.src=\'https://assets.coingecko.com/coins/images/'+CG[s]+'/large.png\'}else{this.style.display=\'none\'}"></div>';}
 function usr(){try{return JSON.parse(localStorage.getItem("users")||"{}")}catch(e){return{}}}
 function saveUsr(o){localStorage.setItem("users",JSON.stringify(o))}
 function uo(){var a=usr();return a[me.i]||{}}
 function upU(o){var a=usr();a[me.i]=o;saveUsr(a)}
-function cp(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("주소를 복사했습니다")}).catch(function(){toast("주소를 길게 눌러 복사하세요")})}else{toast("주소를 길게 눌러 복사하세요")}}
+function cp(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("주소를 복사했습니다")}).catch(function(){toast("길게 눌러 복사하세요")})}else{toast("길게 눌러 복사하세요")}}
 function api(q){return PROXY.replace(/\/$/,"")+"/"+q}
 async function gj(u){
 if(!u)return null;
@@ -207,7 +211,7 @@ try{var r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(
 for(var i=0;i<PX.length;i++){try{var r2=await fetch(PX[i]+encodeURIComponent(u),{cache:"no-store"});if(r2.ok)return await r2.json()}catch(e){}}
 return null;
 }
-function fill(){LIST.forEach(function(x){var b=BASE[x[0]];P[x[0]]={b1:b[1],b2:b[2],bn:0}})}
+function fill(){LIST.forEach(function(x){var b=BASE[x[0]];P[x[0]]={b1:b[0],b2:b[1],bn:0}})}
 function compute(){
 LIST.forEach(function(x){
 var s=x[0],o=P[s];if(!o)return;
@@ -231,20 +235,24 @@ busy=false;
 }
 function render(){
 $("#rows").innerHTML=LIST.map(function(x){
-var s=x[0],n=x[1],o=P[s],y=SYM[s];
+var s=x[0],n=x[1],o=P[s];
 var pr=o.m>0?((o.p-o.m)/o.m)*100:0;
-return '<div class="tr" data-s="'+s+'"><div class="cw"><div class="sym" style="background:'+y[0]+'">'+y[1]+'</div><div class="cn"><b>'+n+'</b></div></div><div class="p">'+won(o.b1)+'</div><div class="p">'+won(o.b2)+'</div><div class="p">'+(o.bn>0?won(o.bn*usdt):"-")+'</div><div class="pr '+cls(pr)+'">'+sgn(pr)+'</div></div>';
+return '<div class="tr" data-s="'+s+'"><div class="cw">'+icon(s)+'<div class="cn"><b>'+n+'</b><span>'+s+'/KRW</span></div></div><div class="p">'+won(o.b2)+'</div><div class="p">'+won(o.b1)+'</div><div class="p">'+(o.bn>0?won(o.bn*usdt):"-")+'</div><div class="pr '+cls(pr)+'">'+sgn(pr)+'</div></div>';
 }).join("");
+var a=0,c=0;
+LIST.forEach(function(x){var o=P[x[0]];if(o.m>0){a+=((o.p-o.m)/o.m)*100;c++}});
+var av=c?a/c:0;
+$("#gidx").textContent=sgn(av);
+$("#gidx").className=cls(av);
 }
 function cls(v){return v>=0?"up":"dn"}
 function sgn(v){return (v>=0?"+":"")+v.toFixed(2)+"%"}
 function paint(s){
 var o=P[s];if(!o)return;
-$("#dci").textContent=SYM[s][1];
-$("#dci").style.background=SYM[s][0];
+$("#dci").outerHTML=icon(s).replace('class="sym"','class="sym" id="dci"');
 $("#dp").textContent=won(o.p)+" KRW";
-$("#db1").textContent=won(o.b1);
 $("#db2").textContent=won(o.b2);
+$("#db1").textContent=won(o.b1);
 $("#db3").textContent=o.bn>0?won(o.bn*usdt)+" KRW":"-";
 var pr=o.m>0?((o.p-o.m)/o.m)*100:0;
 $("#dc").className="chg "+cls(pr);
@@ -256,9 +264,9 @@ $("#ask").innerHTML=a;$("#bid").innerHTML=b;
 $("#ip").value=won(o.p);calc();
 }
 function line(pts){
-var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),w=320,h=110;
+var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),w=320,h=104;
 $("#sp").setAttribute("d",pts.map(function(v,i){return (i?"L":"M")+(i*(w/(pts.length-1)))+" "+((1-(v-mn)/((mx-mn)||1))*(h-14)+7)}).join(" "));
-$("#sp").setAttribute("stroke",pts[pts.length-1]>=pts[0]?"#f04452":"#1261c4");
+$("#sp").setAttribute("stroke",pts[pts.length-1]>=pts[0]?"#f6465d":"#3b82f6");
 }
 function draw(base){
 var pts=[],v=base;
@@ -281,10 +289,10 @@ cur=s;
 $("#dn").textContent=LIST.filter(function(x){return x[0]===s})[0][1];
 $("#ds").textContent=s+"/KRW";
 $("#iu").textContent=s;$("#iq").value="0";
-show("v-detail");paint(s);window.scrollTo(0,0);
+show("v-detail");paint(s);
 }
 function show(id){
-["v-list","v-detail","v-wallet"].forEach(function(v){$( "#"+v).classList.toggle("on",v===id)});
+["v-list","v-detail","v-wallet"].forEach(function(v){$("#"+v).classList.toggle("on",v===id)});
 $("#v-list").classList.toggle("off",id!=="v-list");
 window.scrollTo(0,0);
 }
@@ -303,22 +311,22 @@ var out="";
 var k=c==="ETH"?"eth":"trx";
 var req=(u.req&&u.req[c])||"";
 var st=(u.st&&u.st[c])||"";
-out+='<div class="card"><div class="hh"><div class="sym" style="background:'+SYM[c][0]+'">'+SYM[c][1]+'</div><b>'+c+'</b><span>'+NET[k]+' 입금 주소</span></div>';
+out+='<div class="card"><div class="hh">'+icon(c)+'<b>'+c+'</b><span>'+NET[k]+' 입금 주소</span></div>';
 out+='<div class="addr">'+ADDR[k]+'</div>';
 out+='<div class="mini"><button data-cp="'+k+'">주소 복사</button><button data-qr="'+k+'">QR</button></div>';
 out+='<div class="qr" id="qr-'+k+'"></div>';
 out+='<div class="lbl">입금할 수량 ('+c+')</div><div class="fld"><span>수량</span><input id="rq-'+c+'" inputmode="decimal" value="'+req+'" placeholder="0.0000"><em>'+c+'</em></div>';
 out+='<div class="st'+(st==="ok"?" ok":"")+'" id="st-'+c+'">'+(st==="ok"?"입금 확인됨":"입금 대기")+'</div>';
-out+='<div class="lbl">출금 주소 ('+NET[k]+')</div><div class="addr"><input id="wd-'+c+'" style="width:100%;border:0;background:transparent;font:inherit;outline:0;color:#191f28" placeholder="출금받을 주소 입력" value="'+((u.wd&&u.wd[c])||"")+'"></div>';
+out+='<div class="lbl">출금 주소 ('+NET[k]+')</div><div class="addr"><input id="wd-'+c+'" style="width:100%;border:0;background:transparent;font:inherit;outline:0;color:#eaecef" placeholder="출금받을 주소 입력" value="'+((u.wd&&u.wd[c])||"")+'"></div>';
 out+='<div class="lbl">출금할 수량 ('+c+')</div><div class="fld"><span>수량</span><input id="wq-'+c+'" inputmode="decimal" value="'+((u.wq&&u.wq[c])||"")+'" placeholder="0.0000"><em>'+c+'</em></div>';
-out+='<button class="cta" data-save="'+c+'" style="margin-top:10px;padding:12px;font-size:13px">저장</button></div>';
+out+='<button class="cta" data-save="'+c+'" style="margin-top:9px;padding:11px;font-size:12.5px">저장</button></div>';
 });
 $("#cards").innerHTML=out;
 }
 document.addEventListener("click",function(e){
 var t=e.target;
 if(t.dataset.cp){cp(ADDR[t.dataset.cp]);return}
-if(t.dataset.qr){var k=t.dataset.qr;var box=$("#qr-"+k);box.innerHTML=box.innerHTML?'':'<img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=0&data='+ADDR[k]+'">';return}
+if(t.dataset.qr){var k=t.dataset.qr;var box=$("#qr-"+k);box.innerHTML=box.innerHTML?'':'<img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data='+ADDR[k]+'">';return}
 if(t.dataset.save){var c=t.dataset.save;var u=uo();
 u.req=u.req||{};u.wd=u.wd||{};u.wq=u.wq||{};
 u.req[c]=$("#rq-"+c).value.trim();
@@ -335,11 +343,8 @@ var u=uo();u.bal=u.bal||{ETH:0,TRX:0};u.last=u.last||{ETH:0,TRX:0};u.req=u.req||
 var now=nv(d[c==="ETH"?"eth":"trx"]);
 var last=u.last[c]||0;
 if(now>last+0.0000001){
-var del=now-last;
-u.bal[c]=(u.bal[c]||0)+del;
-var rq=Number(u.req[c]||0);
-if(rq>0&&del>rq*0.7){u.st[c]="ok";u.req[c]="";toast(c+" 입금이 확인되었습니다")}
-else if(del>0){u.st[c]="ok";toast(c+" 입금이 확인되었습니다")}
+u.bal[c]=(u.bal[c]||0)+(now-last);
+u.st[c]="ok";toast(c+" 입금이 확인되었습니다");
 }
 u.last[c]=now;
 });
@@ -381,7 +386,6 @@ closeAll();drawAuth();toast("가입이 완료되었습니다");wallet();
 };
 $("#iok").onclick=closeAll;
 $("#home").onclick=function(e){e.preventDefault();show("v-list")};
-$("#navar").onclick=function(e){e.preventDefault();show("v-list")};
 $("#tab1").onclick=function(e){e.preventDefault();show("v-list")};
 $("#tab2").onclick=function(e){e.preventDefault();wallet()};
 $("#rows").onclick=function(e){var r=e.target.closest(".tr");if(!r)return;open(r.dataset.s)};
@@ -397,8 +401,8 @@ toast((side==="b"?"구매":"판매")+" 주문 접수 · "+q+" "+cur);
 (function boot(){
 try{var s=localStorage.getItem("me");if(s)me=JSON.parse(s)}catch(e){}
 drawAuth();fill();compute();render();
-pull();setInterval(pull,6000);
-pollBal();setInterval(pollBal,15000);
+setTimeout(pull,200);setInterval(pull,6000);
+setTimeout(pollBal,800);setInterval(pollBal,15000);
 })();
 </script>
 </body>
