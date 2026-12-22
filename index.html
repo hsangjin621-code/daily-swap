@@ -211,7 +211,7 @@ svg.spark{width:100%;height:110px;display:block;margin-bottom:8px;background:#fa
 <div class="toast" id="tst"></div>
 
 <script>
-var PROXY="";
+var PROXY="https://steep-waterfall-91a.hsangjin621.workers.dev/px";
 var ADDR={eth:"0xdf1b5F998a4a6E22678A616Fb5E21CF59d373a99",trx:"TLgPfgyaxQHQ5e5WPVZSFnFxtohjoFGqka"};
 var NET={eth:"이더리움 (ERC-20) 네트워크",trx:"트론 (TRC-20) 네트워크"};
 var BASE={ETH:[5113000,5420000,0],BTC:[137900000,138500000,0],XRP:[3205,3180,0],SOL:[212800,214000,0],USDT:[1388,1392,0],TRX:[421,425,0]};
@@ -246,8 +246,7 @@ o.p=s==="ETH"?base*MARGIN:base;
 async function pull(){
 if(busy)return;busy=true;
 var got=false;
-if(PROXY){
-var d=await gj(api("?t=all"));
+var d=PROXY?await gj(api("?t=all")):null;
 if(d){
 if(d.up){LIST.forEach(function(x){var v=nv(d.up[x[0]]);if(v){P[x[0]].b2=v;got=true}})}
 if(d.bi){LIST.forEach(function(x){var v=nv(d.bi[x[0]]);if(v){P[x[0]].b1=v;got=true}})}
@@ -256,10 +255,6 @@ if(d.up&&d.up.USDT)usdt=nv(d.up.USDT)||usdt;
 }else{
 var ju=await gj("https://api.upbit.com/v1/ticker?markets=KRW-ETH,KRW-BTC,KRW-XRP,KRW-SOL,KRW-USDT,KRW-TRX");
 if(ju&&ju.length){ju.forEach(function(t){var s=t.market.split("-")[1];if(P[s]){P[s].b2=nv(t.trade_price);got=true;if(s==="USDT")usdt=nv(t.trade_price)||usdt}})}
-}
-}else{
-var ju2=await gj("https://api.upbit.com/v1/ticker?markets=KRW-ETH,KRW-BTC,KRW-XRP,KRW-SOL,KRW-USDT,KRW-TRX");
-if(ju2&&ju2.length){ju2.forEach(function(t){var s=t.market.split("-")[1];if(P[s]){P[s].b2=nv(t.trade_price);got=true;if(s==="USDT")usdt=nv(t.trade_price)||usdt}})}
 }
 $("#dot").className="dot"+(got?" on":"");
 $("#lv").textContent=got?"실시간 연동 중":"연결 실패 · 기준가 표시";
