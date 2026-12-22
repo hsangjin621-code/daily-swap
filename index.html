@@ -33,15 +33,14 @@ h1{font-size:21px;margin:0 0 6px;letter-spacing:-.7px}
 .sum b{font-size:15px;letter-spacing:-.4px}
 .up{color:#f04452}.dn{color:#1261c4}
 .tbl{border:1px solid #f2f4f6;border-radius:10px;overflow:hidden}
-.th,.tr{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr .78fr;gap:4px;align-items:center;padding:10px 8px;font-size:10.5px}
+.th,.tr{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr .8fr;gap:4px;align-items:center;padding:10px 8px;font-size:10.5px}
 .th{background:#f7f9fb;color:#8b95a1;font-weight:700}
 .th span,.p,.pr{text-align:right}
 .tr{border-top:1px solid #f7f9fb}
 .tr:active{background:#fafbfc}
 .cw{display:flex;align-items:center;gap:6px;min-width:0}
 .ci{width:22px;height:22px;border-radius:50%;background:#f2f4f6;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:9px;font-weight:800;color:#4e5968}
-.cn{display:flex;flex-direction:column;line-height:1.2;min-width:0}
-.cn b{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn b{font-size:11.5px;white-space:nowrap}
 .p{font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;color:#4e5968}
 .pr{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
 .note{font-size:11px;color:#8b95a1;margin-top:12px;line-height:1.7}
@@ -54,7 +53,7 @@ h1{font-size:21px;margin:0 0 6px;letter-spacing:-.7px}
 .ch span{font-size:11px;color:#8b95a1;display:block}
 .big{font-size:26px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
 .chg{font-size:12.5px;font-weight:700;margin-bottom:10px}
-svg.spark{width:100%;height:92px;display:block;margin-bottom:8px}
+svg.spark{width:100%;height:110px;display:block;margin-bottom:8px;background:#fafbfc;border-radius:8px}
 .bt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0}
 .bt div{border:1px solid #f2f4f6;border-radius:8px;padding:9px}
 .bt span{font-size:10px;color:#8b95a1;display:block;margin-bottom:3px}
@@ -72,6 +71,7 @@ svg.spark{width:100%;height:92px;display:block;margin-bottom:8px}
 .fld input{flex:1;border:0;outline:0;text-align:right;font-size:15px;font-weight:700;font-family:inherit;background:#fff;color:#191f28;min-width:0}
 .fld em{font-style:normal;font-size:11px;color:#8b95a1;margin-left:6px}
 .cta{display:block;width:100%;text-align:center;padding:15px;border:0;border-radius:8px;background:#0064ff;color:#fff;font-size:15px;font-weight:800;font-family:inherit}
+.cta.s{background:#f04452}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50;align-items:center;justify-content:center;padding:20px}
 .shade.on{display:flex}
 .mod{background:#fff;border-radius:14px;padding:22px 18px;width:100%;max-width:340px;max-height:88vh;overflow:auto}
@@ -110,7 +110,7 @@ svg.spark{width:100%;height:92px;display:block;margin-bottom:8px}
 
 <main id="v-list">
 <h1>차익거래</h1>
-<div class="sub">국내 거래소 3사 · 바이낸스 시세 비교</div>
+<div class="sub">국내 거래소 · 바이낸스 시세 비교</div>
 <div class="live"><i class="dot" id="dot"></i><span id="lv">연결 중...</span></div>
 <div class="sum">
 <div><span>차익 기회</span><b id="s1">-</b></div>
@@ -118,21 +118,21 @@ svg.spark{width:100%;height:92px;display:block;margin-bottom:8px}
 <div><span>갱신</span><b id="s3">--:--</b></div>
 </div>
 <div class="tbl">
-<div class="th"><span style="text-align:left">자산</span><span>빗썸</span><span>업비트</span><span>코인원</span><span>차익률</span></div>
+<div class="th"><span style="text-align:left">자산</span><span>빗썸</span><span>업비트</span><span>바이낸스</span><span>차익률</span></div>
 <div id="rows"></div>
 </div>
-<div class="note">표시 시세는 국내 3사 평균에 프리미엄을 반영한 값입니다. 실제 체결가·수수료·전송 시간에 따라 손익이 달라집니다.</div>
+<div class="note">차익률은 바이낸스 원화 환산가 대비 표시 시세입니다. 실제 체결가·수수료·전송 시간에 따라 손익이 달라집니다.</div>
 </main>
 
 <main id="v-detail" class="bk">
 <div class="ch"><div class="ci" id="dci">ETH</div><div><h2 id="dn">이더리움</h2><span id="ds">ETH/KRW</span></div></div>
 <div class="big" id="dp">-</div>
 <div class="chg up" id="dc">-</div>
-<svg class="spark" id="spark" viewBox="0 0 320 92" preserveAspectRatio="none"><path id="sp" fill="none" stroke="#f04452" stroke-width="2"/></svg>
+<svg class="spark" id="spark" viewBox="0 0 320 110" preserveAspectRatio="none"><path id="sp" fill="none" stroke="#f04452" stroke-width="2" stroke-linejoin="round"/></svg>
 <div class="bt">
 <div><span>빗썸</span><b id="db1">-</b></div>
 <div><span>업비트</span><b id="db2">-</b></div>
-<div><span>코인원</span><b id="db3">-</b></div>
+<div><span>바이낸스</span><b id="db3">-</b></div>
 </div>
 <div class="ob"><div><h3>매도</h3><div id="ask"></div></div><div><h3>매수</h3><div id="bid"></div></div></div>
 <div class="frm">
@@ -191,7 +191,7 @@ svg.spark{width:100%;height:92px;display:block;margin-bottom:8px}
 <div class="qr"><img id="qr" alt=""></div>
 <div class="addr" id="addr">-</div>
 <button class="cta" id="cpa">주소 복사</button>
-<div class="fine">반드시 위 네트워크로만 전송하세요. 다른 네트워크로 보내면 복구되지 않습니다. 1회 최소 입금 0.001, 3회 컨펌 후 반영됩니다.</div>
+<div class="fine">반드시 위 네트워크로만 전송하세요. 다른 네트워크로 보내면 복구되지 않습니다. 3회 컨펌 후 반영됩니다.</div>
 <a class="x" href="#" id="dok">닫기</a>
 </div>
 </div>
@@ -204,56 +204,63 @@ svg.spark{width:100%;height:92px;display:block;margin-bottom:8px}
 <label>수량</label><input id="wq" inputmode="decimal" placeholder="0.0000">
 <div class="er" id="we"></div>
 <button class="cta" id="wok">출금 신청</button>
-<div class="fine">출금 수수료 ETH 0.0012 · TRX 1 입니다. 신청 후 처리까지 최대 10분 소요됩니다.</div>
+<div class="fine">출금 수수료 ETH 0.0012 · TRX 1. 신청 후 처리까지 최대 10분 소요됩니다.</div>
 <a class="x" href="#" id="wok2">닫기</a>
 </div>
 </div>
 <div class="toast" id="tst"></div>
 
 <script>
+var PROXY="";
 var ADDR={eth:"0xdf1b5F998a4a6E22678A616Fb5E21CF59d373a99",trx:"TLgPfgyaxQHQ5e5WPVZSFnFxtohjoFGqka"};
 var NET={eth:"이더리움 (ERC-20) 네트워크",trx:"트론 (TRC-20) 네트워크"};
-var BASE={ETH:[5113000,5420000,5410000],BTC:[137900000,138500000,138300000],XRP:[3205,3180,3190],SOL:[212800,214000,213500],USDT:[1388,1392,1390],TRX:[421,425,423]};
+var BASE={ETH:[5113000,5420000,0],BTC:[137900000,138500000,0],XRP:[3205,3180,0],SOL:[212800,214000,0],USDT:[1388,1392,0],TRX:[421,425,0]};
 var LIST=[["ETH","이더리움"],["BTC","비트코인"],["XRP","리플"],["SOL","솔라나"],["USDT","테더"],["TRX","트론"]];
 var MARGIN=1.063;
-var UP="https://api.upbit.com/v1/ticker?markets=KRW-ETH,KRW-BTC,KRW-XRP,KRW-SOL,KRW-USDT,KRW-TRX";
-var BI="https://api.bithumb.com/public/ticker/ALL_KRW";
-var CO="https://api.coinone.co.kr/ticker?currency=all";
 var PX=["https://api.allorigins.win/raw?url=","https://corsproxy.io/?","https://thingproxy.freeboard.io/fetch/"];
-var P={},cur=null,side="b",me=null,busy=false,net="eth",wnet="eth";
+var P={},cur=null,side="b",me=null,busy=false,net="eth",wnet="eth",usdt=1390;
 function $(s){return document.querySelector(s)}
 function won(v){return Math.round(v||0).toLocaleString("ko-KR")}
+function nv(v){var n=Number(v);return isFinite(n)&&n>0?n:0}
 function toast(t){var e=$("#tst");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on")},1700)}
 function usr(){try{return JSON.parse(localStorage.getItem("users")||"{}")}catch(e){return{}}}
 function saveUsr(o){localStorage.setItem("users",JSON.stringify(o))}
-function cp(t){
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("주소를 복사했습니다")}).catch(function(){toast("주소를 길게 눌러 복사하세요")})}
-else{toast("주소를 길게 눌러 복사하세요")}
-}
-async function get(u){
+function cp(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("주소를 복사했습니다")}).catch(function(){toast("주소를 길게 눌러 복사하세요")})}else{toast("주소를 길게 눌러 복사하세요")}}
+function api(q){return PROXY?PROXY.replace(/\/$/,"")+"/"+q:""}
+async function gj(u){
+if(!u)return null;
 try{var r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(e){}
-for(var i=0;i<PX.length;i++){
-try{var r2=await fetch(PX[i]+encodeURIComponent(u),{cache:"no-store"});if(r2.ok)return await r2.json()}catch(e){}
-}
+for(var i=0;i<PX.length;i++){try{var r2=await fetch(PX[i]+encodeURIComponent(u),{cache:"no-store"});if(r2.ok)return await r2.json()}catch(e){}}
 return null;
 }
-function fill(){LIST.forEach(function(x){var b=BASE[x[0]];P[x[0]]={b1:b[1],b2:b[2],b3:b[3]}})}
+function fill(){LIST.forEach(function(x){var b=BASE[x[0]];P[x[0]]={b1:b[1],b2:b[2],bn:0}})}
 function compute(){
 LIST.forEach(function(x){
 var s=x[0],o=P[s];if(!o)return;
-var dom=(o.b1+o.b2+o.b3)/3;
-o.m=dom;o.p=s==="ETH"?dom*MARGIN:dom;
+var bkr=o.bn>0?o.bn*usdt:0;
+var base=o.b2>0?o.b2:o.b1;
+o.m=bkr||base;
+o.p=s==="ETH"?base*MARGIN:base;
 });
 }
 async function pull(){
 if(busy)return;busy=true;
 var got=false;
-var ju=await get(UP);
-if(ju&&ju.length){ju.forEach(function(t){var s=t.market.split("-")[1];if(P[s]&&t.trade_price){P[s].b2=t.trade_price;got=true}})}
-var jb=await get(BI);
-if(jb&&jb.data){LIST.forEach(function(x){var s=x[0];if(jb.data[s]&&jb.data[s].closing_price){P[s].b1=Number(jb.data[s].closing_price);got=true}})}
-var jc=await get(CO);
-if(jc){LIST.forEach(function(x){var s=x[0].toLowerCase();if(jc[s]&&jc[s].last){P[s].b3=Number(jc[s].last);got=true}})}
+if(PROXY){
+var d=await gj(api("?t=all"));
+if(d){
+if(d.up){LIST.forEach(function(x){var v=nv(d.up[x[0]]);if(v){P[x[0]].b2=v;got=true}})}
+if(d.bi){LIST.forEach(function(x){var v=nv(d.bi[x[0]]);if(v){P[x[0]].b1=v;got=true}})}
+if(d.bn){LIST.forEach(function(x){var v=nv(d.bn[x[0]]);if(v){P[x[0]].bn=v;got=true}})}
+if(d.up&&d.up.USDT)usdt=nv(d.up.USDT)||usdt;
+}else{
+var ju=await gj("https://api.upbit.com/v1/ticker?markets=KRW-ETH,KRW-BTC,KRW-XRP,KRW-SOL,KRW-USDT,KRW-TRX");
+if(ju&&ju.length){ju.forEach(function(t){var s=t.market.split("-")[1];if(P[s]){P[s].b2=nv(t.trade_price);got=true;if(s==="USDT")usdt=nv(t.trade_price)||usdt}})}
+}
+}else{
+var ju2=await gj("https://api.upbit.com/v1/ticker?markets=KRW-ETH,KRW-BTC,KRW-XRP,KRW-SOL,KRW-USDT,KRW-TRX");
+if(ju2&&ju2.length){ju2.forEach(function(t){var s=t.market.split("-")[1];if(P[s]){P[s].b2=nv(t.trade_price);got=true;if(s==="USDT")usdt=nv(t.trade_price)||usdt}})}
+}
 $("#dot").className="dot"+(got?" on":"");
 $("#lv").textContent=got?"실시간 연동 중":"연결 실패 · 기준가 표시";
 compute();render();
@@ -263,30 +270,47 @@ busy=false;
 function render(){
 $("#rows").innerHTML=LIST.map(function(x){
 var s=x[0],n=x[1],o=P[s];
-var pr=((o.p-o.m)/o.m)*100;
-return '<div class="tr" data-s="'+s+'"><div class="cw"><div class="ci">'+s+'</div><div class="cn"><b>'+n+'</b></div></div><div class="p">'+won(o.b1)+'</div><div class="p">'+won(o.b2)+'</div><div class="p">'+won(o.b3)+'</div><div class="pr up">+'+pr.toFixed(2)+'%</div></div>';
+var pr=o.m>0?((o.p-o.m)/o.m)*100:0;
+return '<div class="tr" data-s="'+s+'"><div class="cw"><div class="ci">'+s+'</div><div class="cn"><b>'+n+'</b></div></div><div class="p">'+won(o.b1)+'</div><div class="p">'+won(o.b2)+'</div><div class="p">'+(o.bn>0?won(o.bn*usdt):"-")+'</div><div class="pr '+cls(pr)+'">'+sgn(pr)+'</div></div>';
 }).join("");
-$("#s1").textContent=LIST.length;
-$("#s2").textContent="+"+((MARGIN-1)*100).toFixed(2)+"%";
+var mx=Math.max.apply(null,LIST.map(function(x){var o=P[x[0]];return o.m>0?((o.p-o.m)/o.m)*100:0}));
+$("#s1").textContent=LIST.filter(function(x){var o=P[x[0]];return o.m>0&&((o.p-o.m)/o.m)>0.01}).length;
+$("#s2").textContent=sgn(mx);
 $("#s3").textContent=new Date().toTimeString().slice(0,5);
 }
+function cls(v){return v>=0?"up":"dn"}
+function sgn(v){return (v>=0?"+":"")+v.toFixed(2)+"%"}
 function paint(s){
 var o=P[s];if(!o)return;
 $("#dp").textContent=won(o.p)+" KRW";
 $("#db1").textContent=won(o.b1);
 $("#db2").textContent=won(o.b2);
-$("#db3").textContent=won(o.b3);
-var pr=((o.p-o.m)/o.m)*100;
-$("#dc").className="chg up";
-$("#dc").textContent="국내 3사 평균 "+won(o.m)+" KRW · +"+pr.toFixed(2)+"%";
-var pts=[],v=o.p;
-for(var i=0;i<40;i++){v=v*(1+(Math.random()-0.5)*0.005);pts.push(v)}
-var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts);
-$("#sp").setAttribute("d",pts.map(function(x,i){return (i?"L":"M")+(i*8)+" "+((1-(x-mn)/(mx-mn||1))*84+4)}).join(" "));
+$("#db3").textContent=o.bn>0?won(o.bn*usdt)+" KRW":"-";
+var pr=o.m>0?((o.p-o.m)/o.m)*100:0;
+$("#dc").className="chg "+cls(pr);
+$("#dc").textContent="바이낸스 대비 "+sgn(pr)+" · 차익 "+won(o.p-o.m)+" KRW";
+draw(o.p);
 var a="",b="";
 for(var j=0;j<8;j++){a+='<div class="r"><b class="dn">'+won(o.p*(1+0.0004*(j+1)))+'</b><span>'+(Math.random()*2+0.1).toFixed(3)+'</span></div>';b+='<div class="r"><b class="up">'+won(o.p*(1-0.0004*(j+1)))+'</b><span>'+(Math.random()*2+0.1).toFixed(3)+'</span></div>'}
 $("#ask").innerHTML=a;$("#bid").innerHTML=b;
 $("#ip").value=won(o.p);calc();
+}
+function line(pts){
+var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),w=320,h=110;
+$("#sp").setAttribute("d",pts.map(function(v,i){return (i?"L":"M")+(i*(w/(pts.length-1)))+" "+((1-(v-mn)/((mx-mn)||1))*(h-14)+7)}).join(" "));
+$("#sp").setAttribute("stroke",pts[pts.length-1]>=pts[0]?"#f04452":"#1261c4");
+}
+function draw(base){
+var pts=[],v=base;
+for(var i=0;i<60;i++){v=v*(1+(Math.random()-0.5)*0.004);pts.push(v)}
+line(pts);
+if(cur&&PROXY){
+gj(api("?t=c&m=KRW-"+cur)).then(function(c){
+if(!c||!c.length)return;
+var arr=c.map(function(x){return nv(x.trade_price)}).filter(Boolean).reverse();
+if(arr.length>5)line(arr);
+}).catch(function(){});
+}
 }
 function calc(){
 if(!cur)return;
@@ -316,13 +340,7 @@ $("#blog").onclick=function(e){e.preventDefault();$("#m-login").classList.add("o
 function closeAll(){document.querySelectorAll(".shade").forEach(function(e){e.classList.remove("on")})}
 document.querySelectorAll(".shade").forEach(function(e){e.addEventListener("click",function(ev){if(ev.target===e)closeAll()})});
 document.querySelectorAll("[data-go]").forEach(function(e){e.addEventListener("click",function(ev){ev.preventDefault();closeAll();$("#m-"+this.dataset.go).classList.add("on")})});
-function setNet(n){
-net=n;
-document.querySelectorAll("[data-net]").forEach(function(b){b.classList.toggle("on",b.dataset.net===n)});
-$("#addr").textContent=ADDR[n];
-$("#dnet").textContent=NET[n];
-$("#qr").src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data="+ADDR[n];
-}
+function setNet(n){net=n;document.querySelectorAll("[data-net]").forEach(function(b){b.classList.toggle("on",b.dataset.net===n)});$("#addr").textContent=ADDR[n];$("#dnet").textContent=NET[n];$("#qr").src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data="+ADDR[n]}
 document.querySelectorAll("[data-net]").forEach(function(b){b.onclick=function(){setNet(this.dataset.net)}});
 document.querySelectorAll("[data-wnet]").forEach(function(b){b.onclick=function(){wnet=this.dataset.wnet;document.querySelectorAll("[data-wnet]").forEach(function(x){x.classList.toggle("on",x===b)})}});
 $("#cpa").onclick=function(){cp(ADDR[net])};
@@ -335,8 +353,7 @@ var a=$("#wa").value.trim(),q=Number(($("#wq").value||"").replace(/[^0-9.]/g,"")
 if(wnet==="eth"&&!/^0x[0-9a-fA-F]{40}$/.test(a)){$("#we").textContent="이더리움 주소 형식이 아닙니다";return}
 if(wnet==="trx"&&!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a)){$("#we").textContent="트론 주소 형식이 아닙니다";return}
 if(q<=0){$("#we").textContent="수량을 입력하세요";return}
-$("#we").textContent="";
-closeAll();toast("출금 신청 완료 · "+q+" "+(wnet==="eth"?"ETH":"TRX"));
+$("#we").textContent="";closeAll();toast("출금 신청 완료 · "+q+" "+(wnet==="eth"?"ETH":"TRX"));
 };
 $("#lok").onclick=function(){
 var i=$("#li").value.trim(),p=$("#lp").value,u=usr();
@@ -359,24 +376,20 @@ closeAll();drawAuth();toast("가입이 완료되었습니다");
 $("#iok").onclick=function(e){e.preventDefault();closeAll()};
 $("#home").onclick=function(e){e.preventDefault();home()};
 $("#navar").onclick=function(e){e.preventDefault();home()};
-$("#rows").onclick=function(e){
-var r=e.target.closest(".tr");if(!r)return;
-if(!me){$("#m-login").classList.add("on");return}
-open(r.dataset.s);
-};
-$("#tb").onclick=function(){side="b";this.classList.add("on");$("#ts").classList.remove("on");$("#ord").textContent="구매하기"};
-$("#ts").onclick=function(){side="s";this.classList.add("on");$("#tb").classList.remove("on");$("#ord").textContent="판매하기"};
+$("#rows").onclick=function(e){var r=e.target.closest(".tr");if(!r)return;open(r.dataset.s)};
+$("#tb").onclick=function(){side="b";this.classList.add("on");$("#ts").classList.remove("on");$("#ord").textContent="구매하기";$("#ord").className="cta"};
+$("#ts").onclick=function(){side="s";this.classList.add("on");$("#tb").classList.remove("on");$("#ord").textContent="판매하기";$("#ord").className="cta s"};
 $("#ip").oninput=calc;$("#iq").oninput=calc;
 $("#ord").onclick=function(){
-if(!me){$("#m-login").classList.add("on");return}
 var q=Number(($("#iq").value||"").replace(/[^0-9.]/g,""))||0;
 if(q<=0){toast("수량을 입력해 주세요");return}
+if(!me){$("#m-login").classList.add("on");toast("로그인 후 주문할 수 있습니다");return}
 toast((side==="b"?"구매":"판매")+" 주문 접수 · "+q+" "+cur);
 };
 (function boot(){
 try{var s=localStorage.getItem("me");if(s)me=JSON.parse(s)}catch(e){}
 drawAuth();fill();compute();render();setNet("eth");
-pull();setInterval(pull,8000);
+pull();setInterval(pull,6000);
 })();
 </script>
 </body>
