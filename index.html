@@ -5,13 +5,12 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0e11;color:#eaecef;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif}
-a{color:inherit;text-decoration:none}
 #err{display:none;background:#d24f45;color:#fff;padding:8px 12px;font-size:12px}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #1c2128;position:sticky;top:0;background:#0b0e11;z-index:9}
 .logo{font-weight:800;font-size:18px;letter-spacing:-.5px}
 .logo i{color:#0064ff;font-style:normal}
 .btns{display:flex;gap:6px}
-.btns button{background:transparent;color:#eaecef;border:1px solid #363c45;border-radius:6px;padding:6px 11px;font-size:12px;cursor:pointer}
+.btns button{background:transparent;color:#eaecef;border:1px solid #363c45;border-radius:6px;padding:6px 11px;font-size:12px}
 .btns button.p{background:#0064ff;border-color:#0064ff;color:#fff}
 .bar{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid #1c2128}
 .bar span{font-size:11px;color:#8b95a1;white-space:nowrap;background:#141920;border:1px solid #1c2128;border-radius:20px;padding:4px 10px}
@@ -21,7 +20,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 .hero p{margin:0;color:#8b95a1;font-size:12px}
 table{width:100%;border-collapse:collapse}
 th,td{padding:11px 8px;text-align:right;font-size:13px;border-bottom:1px solid #151a21}
-th{color:#8b95a1;font-weight:500;font-size:11px;text-align:right}
+th{color:#8b95a1;font-weight:500;font-size:11px}
 th:first-child,td:first-child{text-align:left}
 .sym{display:flex;align-items:center;gap:9px}
 .sym img{width:26px;height:26px;border-radius:50%;background:#1c2128}
@@ -39,17 +38,19 @@ th:first-child,td:first-child{text-align:left}
 .book .r{display:flex;justify-content:space-between;padding:2px 0}
 .form{display:flex;gap:6px;margin-top:10px}
 input,select{background:#0b0e11;border:1px solid #363c45;color:#eaecef;border-radius:6px;padding:9px;font-size:13px;width:100%}
-.form button{background:#0064ff;border:0;color:#fff;border-radius:6px;padding:9px 14px;font-size:13px;white-space:nowrap;cursor:pointer}
+.form button{background:#0064ff;border:0;color:#fff;border-radius:6px;padding:9px 14px;font-size:13px;white-space:nowrap}
 .form button.s{background:#d24f45}
-footer{background:#0b0e11;border-top:1px solid #1c2128;padding:20px 14px 40px;color:#8b95a1;font-size:11px}
-.ex{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.ex b{background:#141920;border:1px solid #1c2128;border-radius:6px;padding:8px 12px;color:#c9d1d9;font-size:11px}
-.mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:20;overflow:auto;padding:24px 14px}
+footer{background:#000;border-top:1px solid #1c2128;padding:22px 14px 44px;color:#8b95a1;font-size:11px}
+.ex{display:flex;gap:10px;margin-bottom:14px}
+.exi{flex:1;background:#141920;border:1px solid #1c2128;border-radius:10px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.exi img{width:30px;height:30px;border-radius:6px}
+.exi span{font-size:11px;color:#c9d1d9}
+.mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:20;overflow:auto;padding:24px 14px}
 .box{max-width:420px;margin:0 auto;background:#12161c;border:1px solid #262c35;border-radius:12px;padding:18px}
 .box h2{font-size:16px;margin:0 0 14px}
 .box label{display:block;font-size:11px;color:#8b95a1;margin:10px 0 4px}
-.box button{width:100%;background:#0064ff;border:0;color:#fff;border-radius:7px;padding:11px;font-size:14px;margin-top:14px;cursor:pointer}
-.box .x{float:right;color:#8b95a1;cursor:pointer}
+.box button{width:100%;background:#0064ff;border:0;color:#fff;border-radius:7px;padding:11px;font-size:14px;margin-top:14px}
+.box .x{float:right;color:#8b95a1}
 .mi{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1c2128;font-size:13px}
 </style></head>
 <body>
@@ -61,7 +62,7 @@ footer{background:#0b0e11;border-top:1px solid #1c2128;padding:20px 14px 40px;co
   <button class="p" onclick="openAuth('signup')">회원가입</button>
  </div>
 </header>
-<div class="bar" id="bar"><span>업비트 <b id="s-up">-</b></span><span>빗썸 <b id="s-bi">-</b></span><span>바이낸스 <b id="s-bn">-</b></span><span>ETH 프리미엄 <b>+6.32%</b></span></div>
+<div class="bar"><span>업비트 <b id="s-up">-</b></span><span>빗썸 <b id="s-bi">-</b></span><span>바이낸스 <b id="s-bn">-</b></span><span>ETH 프리미엄 <b>+6.32%</b></span></div>
 <div class="hero"><h1>차익거래소</h1><p>국내·해외 거래소 시세를 한 화면에서 비교합니다</p></div>
 <table>
 <thead><tr><th>코인</th><th>현재가(KRW)</th><th>차익</th></tr></thead>
@@ -77,11 +78,15 @@ footer{background:#0b0e11;border-top:1px solid #1c2128;padding:20px 14px 40px;co
  <h3 id="dt">-</h3>
  <svg id="chart" viewBox="0 0 300 110" preserveAspectRatio="none"><polyline id="ln" fill="none" stroke="#0064ff" stroke-width="1.5" points=""></polyline></svg>
  <div class="book"><div id="bk1"></div><div id="bk2"></div></div>
- <div class="form"><input id="qty" type="number" step="any" placeholder="수량"><button id="bbuy" onclick="trade('buy')">매수</button><button class="s" onclick="trade('sell')">매도</button></div>
+ <div class="form"><input id="qty" type="number" step="any" placeholder="수량"><button onclick="trade('buy')">매수</button><button class="s" onclick="trade('sell')">매도</button></div>
 </div>
 <footer>
- <div class="ex"><b>업비트</b><b>빗썸</b><b>바이낸스</b></div>
- Daily Swap · 가상자산 거래소 시세 비교<br>입금 ETH · USDT · TRX
+ <div class="ex">
+  <a class="exi"><img src="https://www.google.com/s2/favicons?domain=upbit.com&sz=64" onerror="this.style.display='none'"><span>업비트</span></a>
+  <a class="exi"><img src="https://www.google.com/s2/favicons?domain=bithumb.com&sz=64" onerror="this.style.display='none'"><span>빗썸</span></a>
+  <a class="exi"><img src="https://www.google.com/s2/favicons?domain=binance.com&sz=64" onerror="this.style.display='none'"><span>바이낸스</span></a>
+ </div>
+ Daily Swap
 </footer>
 
 <div class="mask" id="mAuth"><div class="box">
@@ -125,12 +130,10 @@ var LAST={},HIST={},SEL='',MODE='login';
 function $(i){return document.getElementById(i)}
 function err(m){var e=$('err');e.style.display='block';e.textContent='JS오류: '+m}
 window.onerror=function(m){err(m)};
-
 function won(v){return v?Math.round(v).toLocaleString('ko-KR'):'-'}
-function f(){return fetch(API+'/api/px').then(function(r){return r.json()})}
 
 function draw(){
- f().then(function(d){
+ fetch(API+'/api/px').then(function(r){return r.json()}).then(function(d){
   var up=d.up||{},bi=d.bi||{},bn=d.bn||{},usdt=up.USDT||bi.USDT||1300;
   $('s-up').textContent=up.BTC?won(up.BTC):'-';
   $('s-bi').textContent=bi.BTC?won(bi.BTC):'-';
@@ -138,8 +141,7 @@ function draw(){
   ['BTC','ETH','XRP','USDT','TRX','SOL'].forEach(function(c){
    var base=up[c]||bi[c]||0, bnkrw=bn[c]?bn[c]*usdt:0;
    var px=c==='ETH'?base*1.0632:base;
-   var el=$('p-'+c),ce=$('c-'+c);
-   var prev=LAST[c]||px;
+   var el=$('p-'+c),ce=$('c-'+c),prev=LAST[c]||px;
    el.textContent=px?won(px):'-';
    el.className='pr '+(px>prev?'up':px<prev?'down':'flat');
    LAST[c]=px;
@@ -158,18 +160,12 @@ function chart(c){
  var mn=Math.min.apply(0,h),mx=Math.max.apply(0,h),r=(mx-mn)||1;
  var pts=h.map(function(v,i){return (i/(h.length-1)*300).toFixed(1)+','+(105-((v-mn)/r*95)).toFixed(1)}).join(' ');
  $('ln').setAttribute('points',pts);
- var last=h[h.length-1],bk1='',bk2='';
- for(var i=1;i<=5;i++){bk1+='<div class="r"><span class="down">'+won(last*(1-i*0.0008))+'</span></div>';bk2+='<div class="r"><span class="up">'+won(last*(1+i*0.0008))+'</span></div>'}
- $('bk1').innerHTML=bk1;$('bk2').innerHTML=bk2;
+ var last=h[h.length-1],a='',b='';
+ for(var i=1;i<=5;i++){a+='<div class="r"><span class="down">'+won(last*(1-i*0.0008))+'</span></div>';b+='<div class="r"><span class="up">'+won(last*(1+i*0.0008))+'</span></div>'}
+ $('bk1').innerHTML=a;$('bk2').innerHTML=b;
 }
 
-function pick(c){
- SEL=c;
- $('det').style.display='block';
- $('dt').textContent=c+' / KRW';
- if(HIST[c])chart(c);
-}
-
+function pick(c){SEL=c;$('det').style.display='block';$('dt').textContent=c+' / KRW';if(HIST[c])chart(c)}
 function openM(id){$(id).style.display='block'}
 function closeM(id){$(id).style.display='none'}
 function openAuth(m){
@@ -183,39 +179,36 @@ function openAuth(m){
 
 function submitAuth(){
  var id=$('au').value.trim(),pw=$('ap').value;
- if(!id||!pw)return $('amsg').textContent='아이디·비밀번호 입력';
+ if(!id||!pw){$('amsg').textContent='아이디·비밀번호 입력';return}
  if(MODE==='login'){
   fetch(API+'/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({u:id,pw:pw})})
   .then(function(r){return r.json()}).then(function(d){
-   if(!d.ok)return $('amsg').textContent=d.e||'실패';
+   if(!d.ok){$('amsg').textContent=d.e||'실패';return}
    TOK=d.t;localStorage.setItem('ds_t',TOK);closeM('mAuth');head();
-  }).catch(function(){ $('amsg').textContent='서버 연결 실패' });
+  }).catch(function(){$('amsg').textContent='서버 연결 실패'});
  }else{
-  if(pw!==$('ap2').value)return $('amsg').textContent='비밀번호가 서로 다름';
-  if(!$('an').value.trim())return $('amsg').textContent='이름 입력';
-  if(!$('ah').value.trim())return $('amsg').textContent='휴대폰 입력';
+  if(pw!==$('ap2').value){$('amsg').textContent='비밀번호가 서로 다름';return}
+  if(!$('an').value.trim()){$('amsg').textContent='이름 입력';return}
+  if(!$('ah').value.trim()){$('amsg').textContent='휴대폰 입력';return}
   fetch(API+'/api/signup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({u:id,pw:pw,name:$('an').value.trim(),phone:$('ah').value.trim()})})
   .then(function(r){return r.json()}).then(function(d){
-   if(!d.ok)return $('amsg').textContent=d.e||'실패';
+   if(!d.ok){$('amsg').textContent=d.e||'실패';return}
    TOK=d.t;localStorage.setItem('ds_t',TOK);closeM('mAuth');head();
-  }).catch(function(){ $('amsg').textContent='서버 연결 실패' });
+  }).catch(function(){$('amsg').textContent='서버 연결 실패'});
  }
 }
 
 function head(){
- if(!TOK){
-  $('hd').innerHTML='<button onclick="openAuth(\'login\')">로그인</button><button class="p" onclick="openAuth(\'signup\')">회원가입</button>';
-  return;
- }
+ if(!TOK){$('hd').innerHTML='<button onclick="openAuth(\'login\')">로그인</button><button class="p" onclick="openAuth(\'signup\')">회원가입</button>';return}
  $('hd').innerHTML='<button onclick="openMe()">내정보</button><button onclick="logout()">로그아웃</button>';
 }
 function logout(){TOK='';localStorage.removeItem('ds_t');head()}
 
 function openMe(){
- if(!TOK)return openAuth('login');
+ if(!TOK){openAuth('login');return}
  $('mmsg').textContent='';$('dad').textContent='';
  fetch(API+'/api/me?t='+TOK).then(function(r){return r.json()}).then(function(d){
-  if(!d.ok)return logout();
+  if(!d.ok){logout();return}
   $('who').textContent=d.name+' · '+d.phone+' · '+d.u;
   ['ETH','USDT','TRX'].forEach(function(c){$('b-'+c).textContent=(d.bal[c]||0)});
   openM('mMe');
@@ -225,27 +218,27 @@ function openMe(){
 function doDep(){
  if(!TOK)return;
  var a=Number($('da').value);
- if(!(a>0))return $('mmsg').textContent='수량 입력';
+ if(!(a>0)){$('mmsg').textContent='수량 입력';return}
  fetch(API+'/api/dep',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({t:TOK,coin:$('dc').value,amt:a})})
  .then(function(r){return r.json()}).then(function(d){
-  if(!d.ok)return $('mmsg').textContent=d.e||'실패';
-  $('dad').textContent=d.addr+' (위 주소로 '+$('dc').value+' '+a+' 입금)';
- }).catch(function(){ $('mmsg').textContent='서버 연결 실패' });
+  if(!d.ok){$('mmsg').textContent=d.e||'실패';return}
+  $('dad').textContent=d.addr+' — 위 주소로 '+$('dc').value+' '+a+' 입금';
+ }).catch(function(){$('mmsg').textContent='서버 연결 실패'});
 }
 
 function doWd(){
  if(!TOK)return;
  fetch(API+'/api/wd',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({t:TOK,coin:$('wc').value,amt:Number($('wa').value),addr:$('wad').value.trim()})})
  .then(function(r){return r.json()}).then(function(d){
-  if(!d.ok)return $('mmsg').textContent=d.e||'실패';
+  if(!d.ok){$('mmsg').textContent=d.e||'실패';return}
   $('mmsg').style.color='#26a69a';$('mmsg').textContent='출금 신청 완료';openMe();
- }).catch(function(){ $('mmsg').textContent='서버 연결 실패' });
+ }).catch(function(){$('mmsg').textContent='서버 연결 실패'});
 }
 
 function trade(s){
- if(!TOK)return openAuth('login');
+ if(!TOK){openAuth('login');return}
  var a=Number($('qty').value);
- if(!(a>0))return alert('수량 입력');
+ if(!(a>0)){alert('수량 입력');return}
  alert((s==='buy'?'매수':'매도')+' '+SEL+' '+a+' 신청');
 }
 
