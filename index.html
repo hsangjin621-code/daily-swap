@@ -146,7 +146,8 @@ function draw(){
    el.className='pr '+(px>prev?'up':px<prev?'down':'flat');
    LAST[c]=px;
    if(c!=='ETH'){
-    if(bnkrw&&base){var g=(bnkrw-base)/base*100;ce.textContent=(g>=0?'+':'')+g.toFixed(2)+'%';ce.className='pm '+(Math.abs(g)>=1?'hi':'');}
+    var ref=bnkrw||bi[c]||0;
+    if(ref&&base&&ref!==base){var g=(ref-base)/base*100;ce.textContent=(g>=0?'+':'')+g.toFixed(2)+'%';ce.className='pm '+(Math.abs(g)>=1?'hi':'');}
     else{ce.textContent='-';ce.className='pm'}
    }
    if(px){var h=HIST[c]||[];h.push(px);if(h.length>40)h.shift();HIST[c]=h}
