@@ -3,110 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#000000">
 <title>Daily Swap | 차익거래소</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230064ff'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='bold' fill='%23fff' text-anchor='middle' font-family='sans-serif'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='bold' fill='%23f5c518' text-anchor='middle' font-family='sans-serif'%3ED%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#191f28;background:#fff;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#f2f4f6;background:#000;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit;cursor:pointer}
 #nl-badge-frame,#netlify-badge,[data-nl-ready]{display:none!important;visibility:hidden!important;opacity:0!important}
-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e5e8eb}
+header{position:sticky;top:0;z-index:30;background:#000;border-bottom:1px solid #1a1a1a}
 .hd{display:flex;align-items:center;gap:10px;padding:0 14px;height:54px;max-width:1080px;margin:0 auto}
-.logo{display:flex;align-items:baseline;gap:6px;flex:0 0 auto;white-space:nowrap}
+.logo{display:flex;align-items:baseline;gap:6px;flex:1;white-space:nowrap;min-width:0}
 .logo b{font-size:18px;font-weight:800;color:#0064ff;letter-spacing:-.7px}
-.logo span{font-size:10px;font-weight:700;color:#8b95a1;letter-spacing:-.2px}
-nav{display:flex;gap:14px;font-size:13px;color:#8b95a1;overflow:hidden;white-space:nowrap;flex:1}
-nav a.on{color:#191f28;font-weight:700}
+.logo span{font-size:10px;font-weight:700;color:#8b95a1}
 #auth{display:flex;gap:7px;align-items:center;flex:0 0 auto;font-size:12.5px;font-weight:700}
-#auth a{color:#4e5968}
+#auth a{color:#c8ced6}
+#auth a.jo{border:1px solid #3a3f47;padding:7px 11px;border-radius:6px}
 #auth a.pri{color:#fff;background:#0064ff;padding:8px 12px;border-radius:6px}
 #auth a.me{color:#0064ff}
-.bar{border-bottom:1px solid #f2f4f6;position:sticky;top:54px;z-index:29;background:#fff}
+.bar{border-bottom:1px solid #1a1a1a;position:sticky;top:54px;z-index:29;background:#000}
 .in{display:flex;gap:22px;padding:0 16px;height:46px;align-items:center;font-size:13.5px;color:#8b95a1;overflow:auto;white-space:nowrap;max-width:1080px;margin:0 auto}
-.in a.on{color:#0064ff;font-weight:700;border-bottom:2px solid #0064ff;height:46px;display:flex;align-items:center}
+.in a.on{color:#fff;font-weight:700;border-bottom:2px solid #0064ff;height:46px;display:flex;align-items:center}
 .in a.hide{display:none}
 main{padding:0 0 60px;max-width:1080px;margin:0 auto}
 .h1{padding:16px 16px 10px;font-size:20px;font-weight:800;letter-spacing:-.6px}
 .th,.tr{display:grid;grid-template-columns:1.6fr 1fr .9fr;gap:6px;align-items:center;padding:10px 16px;font-size:11px}
-.th{color:#8b95a1;border-bottom:1px solid #f2f4f6;font-weight:600}
+.th{color:#8b95a1;border-bottom:1px solid #1a1a1a;font-weight:600}
 .th span,.pr,.ch{text-align:right}
-.tr{border-bottom:1px solid #f7f9fb}
-.tr:active{background:#fafbfc}
+.tr{border-bottom:1px solid #121212}
+.tr:active{background:#0d0d0d}
 .cw{display:flex;align-items:center;gap:9px;min-width:0}
 .sym{position:relative;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;flex:0 0 auto;overflow:hidden;line-height:1}
 .sym img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
 .cn{display:flex;flex-direction:column;line-height:1.3;min-width:0}
 .cn b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cn span{font-size:10.5px;color:#8b95a1}
+.cn span{font-size:10.5px;color:#7a828c}
 .pr{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .ch{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.up{color:#f04452}.dn{color:#1261c4}
-.vol{display:none;font-size:12px;text-align:right;color:#4e5968;font-variant-numeric:tabular-nums}
-.note{padding:14px 16px;font-size:11px;color:#8b95a1;line-height:1.7}
+.up{color:#ff4d5e}.dn{color:#4c8dff}
+.vol{display:none;font-size:12px;text-align:right;color:#aeb4bc;font-variant-numeric:tabular-nums}
+.note{padding:14px 16px;font-size:11px;color:#7a828c;line-height:1.7}
 .bk{display:none;padding-bottom:100px}
 .bk.on{display:block}
 #v-list.off{display:none}
 .ch2{display:flex;align-items:center;gap:10px;padding:16px 16px 10px}
 .ch2 .sym{width:36px;height:36px;font-size:15px}
 .ch2 h2{font-size:17px;margin:0}
-.ch2 span{font-size:11px;color:#8b95a1;display:block}
+.ch2 span{font-size:11px;color:#7a828c;display:block}
 .big{padding:0 16px;font-size:27px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
 .chg{padding:0 16px;font-size:12.5px;font-weight:700;margin:4px 0 10px}
 svg.spark{width:100%;height:120px;display:block;margin-bottom:6px}
 .bt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 16px;margin-bottom:14px}
-.bt div{border:1px solid #f2f4f6;border-radius:8px;padding:9px}
-.bt span{font-size:10px;color:#8b95a1;display:block;margin-bottom:3px}
+.bt div{border:1px solid #1e1e1e;border-radius:8px;padding:9px}
+.bt span{font-size:10px;color:#7a828c;display:block;margin-bottom:3px}
 .bt b{font-size:11.5px;font-variant-numeric:tabular-nums}
 .ob{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-bottom:14px}
-.ob h3{font-size:11px;margin:0 0 5px;color:#8b95a1}
+.ob h3{font-size:11px;margin:0 0 5px;color:#7a828c}
 .ob .r{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;font-variant-numeric:tabular-nums}
-.ob .r span{color:#8b95a1}
-.frm{margin:0 16px;border:1px solid #e5e8eb;border-radius:12px;padding:14px}
+.ob .r span{color:#7a828c}
+.frm{margin:0 16px;border:1px solid #262626;border-radius:12px;padding:14px}
 .tg{display:flex;gap:6px;margin-bottom:12px}
-.tg button{flex:1;padding:9px;border:1px solid #e5e8eb;background:#fff;border-radius:6px;font-size:12.5px;font-weight:700;font-family:inherit;color:#8b95a1}
-.tg button.on{background:#f2f4f6;color:#191f28;border-color:#dbe3ec}
-.fld{display:flex;justify-content:space-between;align-items:center;border:1px solid #e5e8eb;border-radius:8px;padding:11px;margin-bottom:8px}
-.fld span{font-size:11px;color:#8b95a1;flex:0 0 auto}
-.fld input{flex:1;border:0;outline:0;text-align:right;font-size:15px;font-weight:700;font-family:inherit;background:#fff;color:#191f28;min-width:0}
-.fld em{font-style:normal;font-size:11px;color:#8b95a1;margin-left:6px}
+.tg button{flex:1;padding:9px;border:1px solid #262626;background:#0d0d0d;border-radius:6px;font-size:12.5px;font-weight:700;font-family:inherit;color:#8b95a1}
+.tg button.on{background:#1c1c1c;color:#fff;border-color:#333}
+.fld{display:flex;justify-content:space-between;align-items:center;border:1px solid #262626;background:#0d0d0d;border-radius:8px;padding:11px;margin-bottom:8px}
+.fld span{font-size:11px;color:#7a828c;flex:0 0 auto}
+.fld input{flex:1;border:0;outline:0;text-align:right;font-size:15px;font-weight:700;font-family:inherit;background:transparent;color:#fff;min-width:0}
+.fld em{font-style:normal;font-size:11px;color:#7a828c;margin-left:6px}
 .cta{display:block;width:100%;text-align:center;padding:15px;border:0;border-radius:8px;background:#0064ff;color:#fff;font-size:15px;font-weight:800;font-family:inherit}
-.cta.s{background:#f04452}
-.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50;align-items:center;justify-content:center;padding:20px}
+.cta.s{background:#ff4d5e}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:50;align-items:center;justify-content:center;padding:20px}
 .shade.on{display:flex}
-.mod{background:#fff;border-radius:14px;padding:22px 18px;width:100%;max-width:340px;max-height:88vh;overflow:auto}
+.mod{background:#111;border:1px solid #262626;border-radius:14px;padding:22px 18px;width:100%;max-width:340px;max-height:88vh;overflow:auto}
 .mod h3{font-size:17px;margin:0 0 14px;text-align:center}
-.mod label{display:block;font-size:11px;color:#8b95a1;margin:0 0 5px}
-.mod input{width:100%;border:1px solid #e5e8eb;border-radius:8px;padding:12px;font-size:14px;font-family:inherit;margin-bottom:11px;outline:0}
+.mod label{display:block;font-size:11px;color:#7a828c;margin:0 0 5px}
+.mod input{width:100%;border:1px solid #262626;background:#0a0a0a;color:#fff;border-radius:8px;padding:12px;font-size:14px;font-family:inherit;margin-bottom:11px;outline:0}
 .mod .cta{margin-top:4px;padding:14px;font-size:14px}
-.mod .x{display:block;text-align:center;margin-top:13px;font-size:12px;color:#8b95a1}
-.er{font-size:11.5px;color:#f04452;margin:-6px 0 10px;min-height:14px}
-.inf{font-size:13px;padding:9px 0;border-bottom:1px solid #f7f9fb;display:flex;justify-content:space-between}
-.inf span{color:#8b95a1}
-.bal{margin:0 16px 14px;border:1px solid #f2f4f6;border-radius:12px;padding:14px}
+.mod .x{display:block;text-align:center;margin-top:13px;font-size:12px;color:#7a828c}
+.er{font-size:11.5px;color:#ff4d5e;margin:-6px 0 10px;min-height:14px}
+.inf{font-size:13px;padding:9px 0;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between}
+.inf span{color:#7a828c}
+.bal{margin:0 16px 14px;border:1px solid #1e1e1e;border-radius:12px;padding:14px}
 .bal .r{display:flex;justify-content:space-between;font-size:13px;padding:6px 0}
-.bal .r span{color:#8b95a1}
+.bal .r span{color:#7a828c}
 .bal .r b{font-weight:800;font-variant-numeric:tabular-nums}
-.card{margin:0 16px 14px;border:1px solid #e5e8eb;border-radius:12px;padding:14px}
+.card{margin:0 16px 14px;border:1px solid #262626;border-radius:12px;padding:14px}
 .card .hh{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 .card .hh b{font-size:14px}
-.card .hh span{font-size:11px;color:#8b95a1}
-.lbl{font-size:11px;color:#8b95a1;margin:9px 0 5px}
-.addr{font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.55;word-break:break-all;background:#f7f9fb;border:1px solid #eef1f4;border-radius:8px;padding:10px}
+.card .hh span{font-size:11px;color:#7a828c}
+.lbl{font-size:11px;color:#7a828c;margin:9px 0 5px}
+.addr{font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.55;word-break:break-all;background:#0a0a0a;border:1px solid #262626;border-radius:8px;padding:10px}
 .mini{display:flex;gap:6px;margin-top:8px}
-.mini button{flex:1;padding:10px;border:1px solid #dbe3ec;background:#fff;border-radius:8px;font-size:12px;font-weight:700;font-family:inherit;color:#0064ff}
+.mini button{flex:1;padding:10px;border:1px solid #333;background:#141414;border-radius:8px;font-size:12px;font-weight:700;font-family:inherit;color:#fff}
 .qr{text-align:center;margin-top:9px}
-.qr img{width:126px;height:126px;border:1px solid #eef1f4;border-radius:8px;padding:4px}
-.fine{font-size:11px;color:#8b95a1;line-height:1.7;margin-top:8px}
-.st{font-size:11px;font-weight:700;color:#8b95a1}
-.st.ok{color:#12b886}
-.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:#191f28;color:#fff;font-size:12.5px;padding:11px 16px;border-radius:20px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
+.qr img{width:126px;height:126px;border-radius:8px;background:#fff;padding:4px}
+.fine{font-size:11px;color:#7a828c;line-height:1.7;margin-top:8px}
+.st{font-size:11px;font-weight:700;color:#7a828c}
+.st.ok{color:#2ebd85}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:#1c1c1c;color:#fff;font-size:12.5px;padding:11px 16px;border-radius:20px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
-.foot{background:#000;color:#fff;padding:38px 18px 46px;margin-top:20px}
+.foot{background:#000;color:#fff;padding:38px 18px 46px;border-top:1px solid #1a1a1a;margin-top:20px}
 .stats{display:flex;flex-direction:column;gap:26px;text-align:center;margin-bottom:34px}
 .stats b{display:block;font-size:26px;font-weight:800;color:#f5c518;letter-spacing:-1px}
 .stats span{display:block;font-size:12.5px;color:#c8ced6;margin-top:5px}
 .fcards{display:flex;flex-direction:column;gap:10px;margin-bottom:30px}
-.fcards div{border:1px solid #2a2a2a;border-radius:14px;background:#0b0b0b;padding:18px;text-align:center}
+.fcards div{border:1px solid #262626;border-radius:14px;background:#0b0b0b;padding:18px;text-align:center}
 .fcards b{display:block;font-size:17px;font-weight:800}
 .fcards span{display:block;font-size:11.5px;color:#aeb4bc;margin:5px 0 12px}
 .fcards svg{width:26px;height:26px;stroke:#f5c518;fill:none;stroke-width:1.8}
@@ -135,23 +135,22 @@ svg.spark{width:100%;height:120px;display:block;margin-bottom:6px}
 <body>
 <header><div class="hd">
 <a class="logo" href="#" id="home"><b>Daily Swap</b><span>차익거래소</span></a>
-<nav><a href="#" class="on" id="nav1">거래소</a></nav>
 <div id="auth"></div>
 </div></header>
 <div class="bar"><div class="in"><a class="on" href="#" id="t1">원화</a><a href="#" id="t2">보유</a><a href="#" class="hide" id="t3">입출금</a></div></div>
 
 <main id="v-list">
 <div class="h1">원화 마켓</div>
-<div class="th"><span>코인</span><span style="text-align:right">현재가</span><span style="text-align:right">변동률</span><span class="vol">거래대금</span></div>
+<div class="th"><span>코인</span><span style="text-align:right">현재가</span><span style="text-align:right">차익률</span><span class="vol">거래대금</span></div>
 <div id="rows"></div>
-<div class="note">표시 시세는 업비트·빗썸 실시간 시세 기준입니다. 이더리움은 국내 시세에 6.32% 프리미엄이 적용됩니다. 실제 체결가와 다를 수 있습니다.</div>
+<div class="note">차익률은 국내 시세와 해외(바이낸스) 원화 환산가의 차이입니다. 이더리움은 국내 시세에 6.32% 프리미엄이 더해집니다. 실제 체결가와 다를 수 있습니다.</div>
 </main>
 
 <main id="v-detail" class="bk">
 <div class="ch2"><div class="sym" id="dci"></div><div><h2 id="dn">비트코인</h2><span id="ds">BTC/KRW</span></div></div>
 <div class="big" id="dp">-</div>
 <div class="chg up" id="dc">-</div>
-<svg class="spark" id="spark" viewBox="0 0 320 120" preserveAspectRatio="none"><path id="sp" fill="none" stroke="#f04452" stroke-width="2" stroke-linejoin="round"/></svg>
+<svg class="spark" id="spark" viewBox="0 0 320 120" preserveAspectRatio="none"><path id="sp" fill="none" stroke="#ff4d5e" stroke-width="2" stroke-linejoin="round"/></svg>
 <div class="bt"><div><span>업비트</span><b id="db1">-</b></div><div><span>빗썸</span><b id="db2">-</b></div><div><span>바이낸스</span><b id="db3">-</b></div></div>
 <div class="ob"><div><h3>매도</h3><div id="ask"></div></div><div><h3>매수</h3><div id="bid"></div></div></div>
 <div class="frm">
@@ -224,7 +223,6 @@ function icon(s){var y=SYM[s];
 return '<div class="sym" style="background:'+y[0]+'"><span>'+y[1]+'</span><img loading="lazy" src="https://static.upbit.com/logos/'+s+'.png" onerror="if(!this.d){this.d=1;this.src=\'https://assets.coingecko.com/coins/images/'+CG[s]+'/large.png\'}else{this.style.display=\'none\'}"></div>';}
 async function J(u,o){
 o=o||{};
-if(o.body&&!o.headers)o.headers={"content-type":"application/json"};
 try{
 var r=await fetch(u,o);
 var t=await r.text();
@@ -232,7 +230,15 @@ try{return JSON.parse(t)}catch(e){return {e:"서버 오류 "+r.status}}
 }catch(e){return {e:"연결 실패"}}
 }
 function fill(){LIST.forEach(function(x){var b=BASE[x[0]];P[x[0]]={b1:b[0],b2:b[1],bn:0}})}
-function compute(){LIST.forEach(function(x){var s=x[0],o=P[s];if(!o)return;var bkr=o.bn>0?o.bn*usdt:0;var base=o.b1>0?o.b1:o.b2;o.m=bkr||base;o.p=s==="ETH"?base*MARGIN:base})}
+function compute(){
+LIST.forEach(function(x){
+var s=x[0],o=P[s];if(!o)return;
+var bkr=o.bn>0?o.bn*usdt:0;
+var base=o.b1>0?o.b1:o.b2;
+o.m=bkr||base;
+o.p=s==="ETH"?base*MARGIN:base;
+});
+}
 async function pull(){
 if(busy)return;busy=true;
 var d=await J(API+"/px?t=all");
@@ -259,7 +265,7 @@ $("#db1").textContent=won(o.b1);$("#db2").textContent=won(o.b2);
 $("#db3").textContent=o.bn>0?won(o.bn*usdt)+" KRW":"-";
 var pr=o.m>0?((o.p-o.m)/o.m)*100:0;
 $("#dc").className="chg "+cls(pr);
-$("#dc").textContent="국내 시세 · 바이낸스 대비 "+sgn(pr);
+$("#dc").textContent="해외 대비 "+sgn(pr)+" · 차익 "+won(o.p-o.m)+" KRW";
 draw(o.p);
 var a="",b="";
 for(var j=0;j<8;j++){a+='<div class="r"><b class="dn">'+won(o.p*(1+0.0004*(j+1)))+'</b><span>'+(Math.random()*2+.1).toFixed(3)+'</span></div>';b+='<div class="r"><b class="up">'+won(o.p*(1-0.0004*(j+1)))+'</b><span>'+(Math.random()*2+.1).toFixed(3)+'</span></div>'}
@@ -269,7 +275,7 @@ $("#ip").value=won(o.p);calc();
 function line(pts){
 var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),w=320,h=120;
 $("#sp").setAttribute("d",pts.map(function(v,i){return (i?"L":"M")+(i*(w/(pts.length-1)))+" "+((1-(v-mn)/((mx-mn)||1))*(h-14)+7)}).join(" "));
-$("#sp").setAttribute("stroke",pts[pts.length-1]>=pts[0]?"#f04452":"#1261c4");
+$("#sp").setAttribute("stroke",pts[pts.length-1]>=pts[0]?"#ff4d5e":"#4c8dff");
 }
 function draw(base){
 var pts=[],v=base;
@@ -305,7 +311,7 @@ $("#t3").classList.toggle("hide",!me);
 if(me){a.innerHTML='<a href="#" class="me" id="bme">내정보</a><a href="#" id="bout">로그아웃</a>';
 $("#bme").onclick=function(e){e.preventDefault();fillInfo();$("#m-info").classList.add("on")};
 $("#bout").onclick=function(e){e.preventDefault();me=null;localStorage.removeItem("me");drawAuth();show("v-list");toast("로그아웃되었습니다")};
-}else{a.innerHTML='<a href="#" id="bj">회원가입</a><a href="#" class="pri" id="bl">로그인</a>';
+}else{a.innerHTML='<a href="#" class="jo" id="bj">회원가입</a><a href="#" class="pri" id="bl">로그인</a>';
 $("#bj").onclick=function(e){e.preventDefault();$("#m-signup").classList.add("on")};
 $("#bl").onclick=function(e){e.preventDefault();$("#m-login").classList.add("on")};}
 }
@@ -373,7 +379,6 @@ $("#li").value=id;$("#m-login").classList.add("on");
 };
 $("#iok").onclick=closeAll;
 $("#home").onclick=function(e){e.preventDefault();show("v-list")};
-$("#nav1").onclick=function(e){e.preventDefault();show("v-list")};
 $("#t1").onclick=function(e){e.preventDefault();show("v-list")};
 $("#t2").onclick=function(e){e.preventDefault();wallet()};
 $("#t3").onclick=function(e){e.preventDefault();wallet()};
